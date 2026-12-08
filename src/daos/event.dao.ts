@@ -582,6 +582,8 @@ export default class EventDAO {
 
         if (analytic) conditions.push(analyticFilter(analytic))
 
+        if (analytic === 'NFV4-MPAA') conditions.push(Prisma.sql`${GENDER} IS NOT NULL`)
+
         conditions.push(...eventTimeRange(startDate, endDate))
 
         if (streams?.length) conditions.push(streamFilter(streams))
